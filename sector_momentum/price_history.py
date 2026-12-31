@@ -2,16 +2,7 @@
 price_history.py
 ----------------
 PriceHistory is the "data holder" class of the project. It holds the prices and
-answers questions about them. Every other class receives a PriceHistory, so none
-of them needs to know WHERE the prices came from (Yahoo today, perhaps another
-data source later).
-
-What is a DataFrame? It is a table from the pandas library. Here:
-    - each ROW is a date,
-    - each COLUMN is a ticker (XLB, XLE, ... SPY),
-    - each cell is the adjusted closing price of that ETF on that date.
-"Adjusted" means the price has been corrected for dividends and splits, so a
-price series behaves like the real return you would have earned.
+answers questions about them.
 """
 
 import pandas as pd
@@ -51,13 +42,9 @@ class PriceHistory:
     @property
     def monthly(self) -> pd.DataFrame:
         """
-        Month-end prices: one row per calendar month, holding the LAST available
-        price of that month (i.e. the close of the last trading day).
-
-        resample("ME") groups the daily rows by calendar month ("ME" = month end),
+        Month-end prices: one row per calendar month, holding the LAST available price of that month.resample("ME") groups the daily rows by calendar month ("ME" = month end),
         and .last() takes the last price in each group. The row is labelled with
-        the calendar month-end date (e.g. 2008-12-31), even when the market was
-        closed that day.
+        the calendar month-end date (e.g. 2008-12-31)
         """
         if self._monthly is None:
             self._monthly = self._daily.resample("ME").last()

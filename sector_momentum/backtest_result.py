@@ -31,19 +31,17 @@ class BacktestResult:
 
     @property
     def months(self) -> pd.DatetimeIndex:
-        """The months in which we hold a portfolio and earn a return."""
+        """Defines the months in which we have stock."""
         return self.net.index
 
     def equity_curve(self, start_value: float = 100.0) -> pd.Series:
-        """What start_value would have grown to, month by month (after costs)."""
+        """ shows what our starting value would have grown to each month after costs."""
         # (1 + r).cumprod() multiplies the monthly growth factors together.
         return start_value * (1 + self.net).cumprod()
 
     def drawdown(self, start_value: float = 100.0) -> pd.Series:
         """
-        How far below its previous peak the portfolio is each month (0 = at a peak,
-        -0.25 = 25% below). The starting value counts as the first peak, so a
-        loss in the very first month shows up too.
+       shows how far below the most recent peak the portfolio is. it does this each month. 0.25 = 0.25% for example. starting value counts as the first peak.
         """
         equity = self.equity_curve(start_value)
         peak = equity.cummax().clip(lower=start_value)

@@ -1,10 +1,9 @@
 """
 config.py
 ---------
-All the "settings" of the project live in this one file, so there is exactly one
-place to look at (and change). To change the results, change a value here and run
-main.py again. Nothing in this file *does* anything: it only defines constants
-that the other files import.
+contains all of the 'settinges' (typo included so you know a human (noah) was here lol) for the entire project
+
+this file simply defines the constants that the other files import
 """
 
 # ---------------------------------------------------------------------------
@@ -25,17 +24,17 @@ SECTORS = [
     "XLY",  # consumer discretionary
 ]
 
-# SPY tracks the S&P 500. It is the "just buy the market" benchmark.
+# SPY tracks the S&P 500. 
 BENCHMARK = "SPY"
 
 # Everything we need to download from Yahoo Finance.
 ALL_TICKERS = SECTORS + [BENCHMARK]
 
 # ---------------------------------------------------------------------------
-# Dates (same as the article, so our results are comparable to it)
+# Dates (same as the article)
 # ---------------------------------------------------------------------------
-DATA_START = "1998-12-01"   # we need prices from Dec 1998 to form the first signal
-DATA_END = "2026-11-01"     # yfinance treats the end date as EXCLUSIVE, so the last day is 31 Oct 2026
+DATA_START = "1998-12-01"   #prices from Dec 1998 to form the first signal
+DATA_END = "2026-11-01"     # the last day is 31 Oct 2026
 
 # The first month in which we actually earn a return. We use the same month for
 # every strategy and benchmark so that the comparison is fair.

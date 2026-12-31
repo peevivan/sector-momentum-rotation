@@ -1,26 +1,20 @@
 """
 backtester.py
 -------------
-The Backtester answers the question: "if I had followed this strategy's weights
-month after month, how much money would I have made, after paying trading costs?"
+Uses previous stock data to test what would have occured had a certain strategy been followed month after month.
 
-It does NOT know which strategy it is running; it only needs the weights. It works
-with any object that has a `name` and a `target_weights(history)` method. That is
-why the SAME backtester is used for the momentum strategy, the equal-weight
-benchmark and SPY, which keeps the comparison fair.
+Only needs the weights. It works with every object that has a `name` and a `target_weights(history)` method. That is
+why the same backtester is used for the momentum strategy, the equal-weight benchmark and SPY, and keeps the comparison fair.
 
-The three ideas inside (the article's A3 and A4):
+there are three main ideas here:
 
-  1. DELAY.  Weights decided at the close of month t are held during month t+1.
-     We never use a month's prices to decide how to invest in that same month
-     (that would be "looking into the future"). In the code this is shift(1).
+  1. delay:  Weights decided at the close of month t are held during month t+1. this is to prevent 'looking ahead'
 
-  2. DRIFT.  Over a month the ETFs move by different amounts, so the portfolio
-     is no longer split exactly 1/3, 1/3, 1/3. Before trading, we compute the
-     "drifted" weights we actually hold.
+  2. drift:  over a month the ETFs move by different amounts, so the portfolio
+     is no longer split exactly 1/3, 1/3, 1/3 before trading the "drifted" weights are computed
 
-  3. COSTS.  To get back to the new target we must trade. The amount traded is
-     called TURNOVER: the sum of |new weight - drifted weight|. Each unit of
+  3. costs:  To get back to the new target we must trade. The amount traded is
+     called turnover: which is the sum of |new weight - drifted weight|. Each unit of
      turnover costs cost_bps basis points (10 bps = 0.10%).
 """
 
@@ -62,7 +56,7 @@ class Backtester:
 
         # --- 4. Drift: what the weights have become by the END of each month ---
         drifted = held * (1 + returns)                       # each position grows or shrinks
-        drifted = drifted.div(drifted.sum(axis=1), axis=0)   # divide by the total -> weights again
+        drifted = drifted.div(drifted.sum(axis=1), axis=0)   # divide by the total weights again
 
         # --- 5. Turnover: how much we must trade to get from last month's drifted
         #        weights to this month's target weights. -----------------------

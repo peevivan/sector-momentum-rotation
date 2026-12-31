@@ -5,14 +5,10 @@ YahooLoader gets the raw prices and turns them into a PriceHistory.
 
 Every time the program runs, the loader:
     1. downloads the prices from Yahoo Finance,
-    2. saves them to a CSV file on your computer (replacing the previous one), so
+    2. saves them to a CSV file on whoever is running its computer (replacing the previous one), so
        you can open the file and see exactly which data the results are based on.
        The program never reads this file back; it is only there for you to look at,
     3. checks that the data looks right and returns a PriceHistory.
-
-If we ever get access to a different source (e.g. CRSP through WRDS), we only need
-to write another loader class that also returns a PriceHistory. Nothing else in
-the project would change.
 """
 
 import os
@@ -44,7 +40,7 @@ class YahooLoader:
         return PriceHistory(prices[self.tickers])
 
     # ------------------------------------------------------------------
-    # Helper methods (the leading underscore means "internal to this class")
+    # Helper methods
     # ------------------------------------------------------------------
     def _download(self) -> pd.DataFrame:
         # yfinance is imported here, not at the top of the file, so that the other
@@ -78,7 +74,7 @@ class YahooLoader:
         if missing:
             raise ValueError(f"Yahoo Finance returned no prices for: {missing}.")
 
-        # Does every ticker start roughly when we asked for? (a late start means
+        # does every ticker start roughly when asked for? (a late start means
         # a short history and we would lose months at the beginning)
         wanted_start = pd.Timestamp(self.start)
         for ticker in self.tickers:
@@ -86,7 +82,7 @@ class YahooLoader:
             if first is None or first > wanted_start + pd.Timedelta(days=40):
                 warnings.warn(f"{ticker} only starts on {first}; its history is shorter than requested.")
 
-        # Does the data reach the end date we asked for?
+        # does the data reach the end date asked for?
         last = prices.index.max()
         if last < pd.Timestamp(self.end) - pd.Timedelta(days=10):
             warnings.warn(f"The data stops on {last.date()}, before the requested end {self.end}.")

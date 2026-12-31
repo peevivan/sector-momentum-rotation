@@ -1,13 +1,12 @@
 """
 backtest_result.py
 ------------------
-BacktestResult is the "container" for everything one backtest produced. The
-Backtester creates it, and everything that DISPLAYS results (the metrics and the
-charts) only reads from it. Nothing here recalculates the strategy.
+simply defines and shows what each backtest produced. 
 
-Vocabulary used below:
-    signal_weights  what the strategy wanted at each month-end (decided at that month-end)
-    held_weights    what we actually HELD during each month (= signal_weights delayed by one month)
+
+vocab used below (taken from the internet):
+    signal_weights  what the strategy wanted at each month-end 
+    held_weights    what we actually held during each month (= signal_weights delayed by one month)
     gross / net     portfolio return of each month before / after trading costs
     turnover        fraction of the portfolio traded at the start of each month
 """
